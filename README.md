@@ -5,7 +5,7 @@ SortSmart fine-tunes a pretrained AlexNet to classify photos of waste into six m
 **Live website:** https://leossousaa.github.io/SortSmart/
 
 - Slides: https://docs.google.com/presentation/d/1sJag5dWoc5x5WRTEU9LPGuwoA-YRv_h3oRzGtL_O3kc/edit?usp=sharing
-- Colab notebook: COLAB_LINK
+- Colab notebook: https://colab.research.google.com/drive/16XokDPn7wkrr26uW-mKxzrxBs4Pf7xmb?usp=sharing
 
 ## Contents
 - `index.html`: the problem and motivation
