@@ -2,7 +2,7 @@
 
 SortSmart fine-tunes a pretrained AlexNet to classify photos of waste into six materials (cardboard, glass, metal, paper, plastic, trash) using the TrashNet dataset. The goal is to help smart bins and recycling plants reduce contamination.
 
-**Live website:** WEBSITE_LINK
+**Live website:** https://leossousaa.github.io/SortSmart/
 
 - Slides: https://docs.google.com/presentation/d/1sJag5dWoc5x5WRTEU9LPGuwoA-YRv_h3oRzGtL_O3kc/edit?usp=sharing
 - Colab notebook: COLAB_LINK
