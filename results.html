@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SortSmart: Results</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">♻️ SortSmart</a>
+  <a class="link" href="index.html">Problem</a>
+  <a class="link" href="approach.html">Technical approach</a>
+  <a class="link active" href="results.html">Results</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Results and takeaways</h1>
+  <p class="lede">Six training runs on Google Colab, logged with Weights &amp; Biases.</p>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h2>Accuracy by experiment</h2>
+  <div class="pending">Summary of the results goes here once the Colab runs finish.</div>
+  <figure class="plot"><img src="figures/accuracy_by_experiment.png" alt="Best validation accuracy for each experiment"><figcaption>Best validation accuracy for each of the six runs.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Batch size</h2>
+  <div class="pending">Interpretation goes here.</div>
+  <figure class="plot"><img src="figures/curves_batch_size.png" alt="Accuracy and loss curves for batch sizes 16, 32 and 64"><figcaption>Solid lines: training. Dashed lines: validation.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Learning rate</h2>
+  <div class="pending">Interpretation goes here.</div>
+  <figure class="plot"><img src="figures/curves_learning_rate.png" alt="Accuracy and loss curves for learning rates 0.0001 and 0.001"><figcaption>Solid lines: training. Dashed lines: validation.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Data augmentation</h2>
+  <div class="pending">Interpretation goes here.</div>
+  <figure class="plot"><img src="figures/curves_augmentation.png" alt="Accuracy and loss curves with and without augmentation"><figcaption>Solid lines: training. Dashed lines: validation.</figcaption></figure>
+</section>
+
+<section>
+  <h2>AlexNet vs. ResNet18</h2>
+  <div class="pending">Interpretation goes here.</div>
+  <figure class="plot"><img src="figures/curves_architecture.png" alt="Accuracy and loss curves for AlexNet and ResNet18"><figcaption>Solid lines: training. Dashed lines: validation.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Which materials get confused</h2>
+  <div class="pending">Interpretation goes here.</div>
+  <figure class="plot"><img src="figures/confusion_baseline.png" alt="Confusion matrix for the baseline AlexNet"><figcaption>Rows: true material. Columns: predicted material.</figcaption></figure>
+  <figure class="plot"><img src="figures/example_predictions.png" alt="Example predictions with confidence"><figcaption>Predictions on validation images the model never trained on. Green: correct. Red: wrong.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Takeaways and future work</h2>
+  <div class="pending">Takeaways go here.</div>
+  <p>Limitations: every TrashNet photo has a clean white background, unlike a real bin, and the "trash" class has far fewer images than the others. Next steps: collect messier real-world photos, add more data for small classes, and test the model on a camera inside an actual bin.</p>
+</section>
+</main>
+
+<footer><div class="wrap">SortSmart · Leonardo Sousa · Mathematics of Data Science, Florida Atlantic University</div></footer>
+</body>
+</html>

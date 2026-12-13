@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SortSmart: Technical approach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">♻️ SortSmart</a>
+  <a class="link" href="index.html">Problem</a>
+  <a class="link active" href="approach.html">Technical approach</a>
+  <a class="link" href="results.html">Results</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Technical approach: fine-tuning AlexNet</h1>
+  <p class="lede">Transfer learning from ImageNet, a standard preprocessing pipeline, and six controlled experiments, all in PyTorch on a Google Colab GPU.</p>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h2>AlexNet: 5 convolutional layers find features, 3 fully connected layers decide</h2>
+  <p>AlexNet (Krizhevsky, Sutskever and Hinton, 2012) won the 2012 ImageNet competition and started the deep learning era in computer vision. The convolutional layers slide small filters over the image to detect edges, then textures, then shapes. Max pooling shrinks the image between stages. The fully connected layers combine those features into a decision.</p>
+  <table>
+    <thead><tr><th>Layer</th><th>Operation</th><th class="num">Output</th><th class="num">Weights</th></tr></thead>
+    <tbody>
+      <tr><td>Conv1</td><td>64 filters 11×11, stride 4 → ReLU → max pool 3×3</td><td class="num">64×27×27</td><td class="num">23,296</td></tr>
+      <tr><td>Conv2</td><td>192 filters 5×5 → ReLU → max pool 3×3</td><td class="num">192×13×13</td><td class="num">307,392</td></tr>
+      <tr><td>Conv3</td><td>384 filters 3×3 → ReLU</td><td class="num">384×13×13</td><td class="num">663,936</td></tr>
+      <tr><td>Conv4</td><td>256 filters 3×3 → ReLU</td><td class="num">256×13×13</td><td class="num">884,992</td></tr>
+      <tr><td>Conv5</td><td>256 filters 3×3 → ReLU → max pool 3×3</td><td class="num">256×6×6</td><td class="num">590,080</td></tr>
+      <tr><td>FC6</td><td>Flatten (9,216) → dropout → 4,096 neurons → ReLU</td><td class="num">4,096</td><td class="num">37,752,832</td></tr>
+      <tr><td>FC7</td><td>Dropout → 4,096 neurons → ReLU</td><td class="num">4,096</td><td class="num">16,781,312</td></tr>
+      <tr class="hl"><td>FC8 (new)</td><td>6 neurons, one per material (replaces ImageNet's 1,000)</td><td class="num">6</td><td class="num">24,582</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Total: 57,028,422 weights, 96% of them in the fully connected layers. Counted from PyTorch's torchvision AlexNet with a 6-class output layer.</p>
+</section>
+
+<section>
+  <h2>Transfer learning: start from ImageNet knowledge instead of from zero</h2>
+  <div class="grid three">
+    <div class="card"><h3>1. Load pretrained weights</h3><p>AlexNet was already trained on ImageNet (1.2 million photos, 1,000 categories), so its filters already detect edges, textures, and shapes.</p></div>
+    <div class="card"><h3>2. Replace the last layer</h3><p>The 1,000-way output layer becomes a 6-way layer for our materials.</p></div>
+    <div class="card"><h3>3. Fine-tune everything</h3><p>All layers keep learning at a small learning rate (0.0001), so the pretrained features are adjusted, not erased.</p></div>
+  </div>
+  <p style="margin-top:18px">About 2,000 training photos are far too few to train 57 million weights from scratch, which is why transfer learning is the right approach here.</p>
+</section>
+
+<section>
+  <h2>Every photo becomes a normalized 3×224×224 tensor</h2>
+  <div class="flow">
+    <div class="step"><b>Original JPG</b>512×384 pixels, RGB</div><div class="arrow">→</div>
+    <div class="step"><b>Resize</b>224×224, AlexNet's input size</div><div class="arrow">→</div>
+    <div class="step"><b>Augment</b>Training only (when on): flips, ±15° rotation, color jitter</div><div class="arrow">→</div>
+    <div class="step"><b>To tensor</b>3 channels × 224 × 224</div><div class="arrow">→</div>
+    <div class="step"><b>Normalize</b>ImageNet mean and standard deviation</div>
+  </div>
+  <p style="margin-top:18px">The data is split 80/20 by class with a fixed random seed: <b>2,022 training</b> and <b>505 validation</b> images. Every experiment uses exactly the same split.</p>
+</section>
+
+<section>
+  <h2>Training setup and experiments</h2>
+  <table>
+    <thead><tr><th>Setting</th><th>Baseline value</th></tr></thead>
+    <tbody>
+      <tr><td>Loss function</td><td>Cross-entropy</td></tr>
+      <tr><td>Optimizer</td><td>Adam</td></tr>
+      <tr><td>Learning rate</td><td>0.0001</td></tr>
+      <tr><td>Batch size</td><td>32</td></tr>
+      <tr><td>Epochs</td><td>10 (the epoch with the best validation accuracy is kept)</td></tr>
+      <tr><td>Hardware and logging</td><td>Google Colab T4 GPU, Weights &amp; Biases</td></tr>
+    </tbody>
+  </table>
+  <p>Each experiment changes <b>one</b> setting from the baseline, so any difference in accuracy comes from that setting:</p>
+  <table>
+    <thead><tr><th>Run</th><th>Model</th><th class="num">Batch size</th><th class="num">Learning rate</th><th>Augmentation</th><th>Tests</th></tr></thead>
+    <tbody>
+      <tr><td>Baseline</td><td>AlexNet</td><td class="num">32</td><td class="num">0.0001</td><td>Yes</td><td>Reference point</td></tr>
+      <tr><td>Batch 16</td><td>AlexNet</td><td class="num"><b>16</b></td><td class="num">0.0001</td><td>Yes</td><td>Batch size</td></tr>
+      <tr><td>Batch 64</td><td>AlexNet</td><td class="num"><b>64</b></td><td class="num">0.0001</td><td>Yes</td><td>Batch size</td></tr>
+      <tr><td>High LR</td><td>AlexNet</td><td class="num">32</td><td class="num"><b>0.001</b></td><td>Yes</td><td>Learning rate</td></tr>
+      <tr><td>No augmentation</td><td>AlexNet</td><td class="num">32</td><td class="num">0.0001</td><td><b>No</b></td><td>Augmentation</td></tr>
+      <tr><td>ResNet18</td><td><b>ResNet18</b></td><td class="num">32</td><td class="num">0.0001</td><td>Yes</td><td>Architecture</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+
+<footer><div class="wrap">SortSmart · Leonardo Sousa · Mathematics of Data Science, Florida Atlantic University</div></footer>
+</body>
+</html>

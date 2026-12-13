@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SortSmart: AI for recycling sorting</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">♻️ SortSmart</a>
+  <a class="link active" href="index.html">Problem</a>
+  <a class="link" href="approach.html">Technical approach</a>
+  <a class="link" href="results.html">Results</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="thumbs">
+    <img src="images/cardboard.jpg" alt="cardboard"><img src="images/glass.jpg" alt="glass"><img src="images/metal.jpg" alt="metal">
+    <img src="images/paper.jpg" alt="paper"><img src="images/plastic.jpg" alt="plastic"><img src="images/trash.jpg" alt="trash">
+  </div>
+  <h1>SortSmart: AI that recognizes recycling materials from a photo</h1>
+  <p class="lede">A fine-tuned AlexNet that sorts waste photos into six materials, so smart bins and recycling plants can catch the wrong item before it ruins a load.</p>
+  <div class="meta">Leonardo Sousa · Mathematics of Data Science · Fall 2026 · Florida Atlantic University</div>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h2>Up to a quarter of what goes in recycling bins doesn't belong there</h2>
+  <div class="grid three">
+    <div class="card"><div class="stat">15–25%</div><p>typical contamination rate in US curbside recycling<sup>1</sup></p></div>
+    <div class="card"><div class="stat">17%</div><p>national average contamination rate<sup>2</sup></p></div>
+    <div class="card"><h3>What is contamination?</h3><p>Items that don't belong in a recycling load, such as plastic bags, food-soiled paper, or plain trash. People guess which bin to use, and the rules change from city to city.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>One wrong item can ruin a whole load</h2>
+  <div class="flow">
+    <div class="step"><b>1. Wrong item in the bin</b>A greasy box or plastic bag goes in with clean recyclables.</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>2. Mixed load</b>The truck combines it with everyone else's recycling.</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>3. Lower value</b>Buyers pay less for contaminated material, or reject it.<sup>3</sup></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>4. Landfill</b>In the worst case the whole batch is thrown away.<sup>3</sup></div>
+  </div>
+  <p>A 2025 National Academies report notes that more automated sorting, at home and at recycling plants, could reduce contamination and make sorting more efficient.<sup>4</sup></p>
+</section>
+
+<section>
+  <h2>The idea: name the material from a single photo</h2>
+  <div class="flow">
+    <div class="step"><b>Camera photo</b>A camera on a bin lid or over a conveyor belt photographs the item.</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>AlexNet</b>A deep learning image classifier analyzes the photo.</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Material label</b>Cardboard, glass, metal, paper, plastic, or trash, with a confidence score.</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Action</b>Sort the item automatically, or tell the person which bin to use.</div>
+  </div>
+  <h3 style="margin-top:28px">Who would pay for it</h3>
+  <div class="grid three">
+    <div class="card"><h3>Smart bins</h3><p>Campuses, stadiums, and airports. Hardware plus a yearly software subscription.</p></div>
+    <div class="card"><h3>Recycling plants</h3><p>Cameras over conveyor belts flag wrong items before they contaminate a bale. Licensed per sorting line.</p></div>
+    <div class="card"><h3>Cities</h3><p>Cleaner loads sell for more, and contamination data shows where education campaigns are needed.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>The data: TrashNet, 2,527 labeled photos of six materials</h2>
+  <div class="samples">
+    <figure><img src="images/cardboard.jpg" alt="cardboard example"><figcaption>cardboard · 403</figcaption></figure>
+    <figure><img src="images/glass.jpg" alt="glass example"><figcaption>glass · 501</figcaption></figure>
+    <figure><img src="images/metal.jpg" alt="metal example"><figcaption>metal · 410</figcaption></figure>
+    <figure><img src="images/paper.jpg" alt="paper example"><figcaption>paper · 594</figcaption></figure>
+    <figure><img src="images/plastic.jpg" alt="plastic example"><figcaption>plastic · 482</figcaption></figure>
+    <figure><img src="images/trash.jpg" alt="trash example"><figcaption>trash · 137</figcaption></figure>
+  </div>
+  <p style="margin-top:18px">Each photo shows one item on white posterboard, resized to 512×384 pixels. The classes are unbalanced: "trash" has only 137 images, so it is expected to be the hardest class. The dataset was created by Gary Thung and Mindy Yang for Stanford's CS 229 course.<sup>5</sup></p>
+</section>
+
+<section>
+  <h2>Project links</h2>
+  <div class="links">
+    <a href="https://docs.google.com/presentation/d/1sJag5dWoc5x5WRTEU9LPGuwoA-YRv_h3oRzGtL_O3kc/edit?usp=sharing">Slides</a>
+    <a href="COLAB_LINK">Colab notebook</a>
+    <a href="POSTER_LINK">Poster</a>
+    <a href="VIDEO_LINK">Video</a>
+  </div>
+  <p class="note">Sources: 1. SWANA, "Recycling: Myths vs. Facts." 2. The Recycling Partnership, cited in SWANA, "Recycling Fact or Myth." 3. Fortune, "Single-stream recycling" (Jan. 2020). 4. National Academies, <i>Municipal Solid Waste Recycling in the United States</i> (2025). 5. <a href="https://github.com/garythung/trashnet">github.com/garythung/trashnet</a>.</p>
+</section>
+</main>
+
+<footer><div class="wrap">SortSmart · Leonardo Sousa · Mathematics of Data Science, Florida Atlantic University</div></footer>
+</body>
+</html>
