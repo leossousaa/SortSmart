@@ -15,52 +15,84 @@
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <h1>Results and takeaways</h1>
-  <p class="lede">Six training runs on Google Colab, logged with Weights &amp; Biases.</p>
+  <h1>Results: fine-tuned AlexNet reached 86.3%, beating TrashNet's original ~75%</h1>
+  <p class="lede">Six training runs of 10 epochs each on a Google Colab T4 GPU (about 2 minutes per run), logged with Weights &amp; Biases. Accuracy is measured on 505 validation images the models never trained on.</p>
 </div></header>
 
 <main class="wrap">
 <section>
-  <h2>Accuracy by experiment</h2>
-  <div class="pending">Summary of the results goes here once the Colab runs finish.</div>
+  <h2>ResNet18 scored highest; a 10× learning rate broke training</h2>
+  <div class="grid three">
+    <div class="card"><div class="stat">86.3%</div><p>AlexNet baseline, vs. ~75% reported by TrashNet's creators with a network trained from scratch</p></div>
+    <div class="card"><div class="stat">91.7%</div><p>ResNet18, the best model, 5.4 points above the AlexNet baseline</p></div>
+    <div class="card"><div class="stat">23.6%</div><p>AlexNet at learning rate 0.001: it predicted "paper" for every image</p></div>
+  </div>
+  <table style="margin-top:24px">
+    <thead><tr><th>Run</th><th>Changed setting</th><th class="num">Best validation accuracy</th><th class="num">Best epoch</th><th class="num">Final train accuracy</th></tr></thead>
+    <tbody>
+      <tr><td>Baseline</td><td>AlexNet, batch 32, LR 0.0001, augmentation</td><td class="num">86.3%</td><td class="num">9</td><td class="num">95.5%</td></tr>
+      <tr><td>Batch 16</td><td>Batch size 16</td><td class="num">87.7%</td><td class="num">5</td><td class="num">93.8%</td></tr>
+      <tr><td>Batch 64</td><td>Batch size 64</td><td class="num">87.5%</td><td class="num">10</td><td class="num">94.4%</td></tr>
+      <tr><td>High LR</td><td>Learning rate 0.001</td><td class="num">23.6%</td><td class="num">1</td><td class="num">23.5%</td></tr>
+      <tr><td>No augmentation</td><td>Augmentation off</td><td class="num">88.7%</td><td class="num">7</td><td class="num">99.3%</td></tr>
+      <tr class="hl"><td>ResNet18</td><td>Architecture</td><td class="num">91.7%</td><td class="num">7</td><td class="num">98.5%</td></tr>
+    </tbody>
+  </table>
   <figure class="plot"><img src="figures/accuracy_by_experiment.png" alt="Best validation accuracy for each experiment"><figcaption>Best validation accuracy for each of the six runs.</figcaption></figure>
+  <p class="note">Each setting was run once. On 505 validation images, one percentage point is about 5 images, so gaps of 1–2 points could change with a different random seed.</p>
 </section>
 
 <section>
-  <h2>Batch size</h2>
-  <div class="pending">Interpretation goes here.</div>
+  <h2>Batch size made little difference: 86.3% to 87.7%</h2>
+  <p>All three batch sizes ended within 1.4 points of each other, which is about 7 validation images. Batch 16 reached its best score earliest (epoch 5) but its validation curve moved around the most, because each weight update is based on fewer images. Batch 64 improved more slowly and steadily and was still rising at epoch 10.</p>
   <figure class="plot"><img src="figures/curves_batch_size.png" alt="Accuracy and loss curves for batch sizes 16, 32 and 64"><figcaption>Solid lines: training. Dashed lines: validation.</figcaption></figure>
 </section>
 
 <section>
-  <h2>Learning rate</h2>
-  <div class="pending">Interpretation goes here.</div>
+  <h2>Learning rate mattered most: 0.001 erased the pretrained features</h2>
+  <p>At 0.001 the model never learned. Its loss stayed at about 1.73 for all 10 epochs, close to ln(6) ≈ 1.79, the loss of a model guessing evenly among six classes. It ended up predicting "paper," the largest class, for every image, which gives exactly 119 / 505 = 23.6%. The large first updates destroyed the ImageNet weights the model started with. At 0.0001 the pretrained features were adjusted gradually and accuracy rose to 86.3%.</p>
   <figure class="plot"><img src="figures/curves_learning_rate.png" alt="Accuracy and loss curves for learning rates 0.0001 and 0.001"><figcaption>Solid lines: training. Dashed lines: validation.</figcaption></figure>
 </section>
 
 <section>
-  <h2>Data augmentation</h2>
-  <div class="pending">Interpretation goes here.</div>
+  <h2>Without augmentation the model scored higher but memorized the training set</h2>
+  <p>Turning augmentation off gave the higher best accuracy (88.7% vs. 86.3%), but the curves show why that is not the whole story. Training accuracy jumped to 99% by epoch 4, and validation loss rose from 0.44 to 0.60 over the later epochs, which is the classic sign of overfitting. With augmentation, the gap between training and validation stayed smaller and validation loss held steady at about 0.45. TrashNet's photos are very uniform (one object on a white background), so in a 10-epoch run augmentation mostly slowed learning. With messier real-world photos or longer training, augmentation should matter more.</p>
   <figure class="plot"><img src="figures/curves_augmentation.png" alt="Accuracy and loss curves with and without augmentation"><figcaption>Solid lines: training. Dashed lines: validation.</figcaption></figure>
 </section>
 
 <section>
-  <h2>AlexNet vs. ResNet18</h2>
-  <div class="pending">Interpretation goes here.</div>
+  <h2>ResNet18 beat AlexNet by 5.4 points with a fifth of the weights</h2>
+  <p>ResNet18 has about 11 million weights compared with AlexNet's 57 million, yet it scored 91.7% vs. 86.3% and had the lowest validation loss of any run (0.28 vs. 0.45). Its 18 layers and skip connections let it learn finer details than AlexNet's 8 layers. The biggest improvement was on the "trash" class.</p>
   <figure class="plot"><img src="figures/curves_architecture.png" alt="Accuracy and loss curves for AlexNet and ResNet18"><figcaption>Solid lines: training. Dashed lines: validation.</figcaption></figure>
 </section>
 
 <section>
-  <h2>Which materials get confused</h2>
-  <div class="pending">Interpretation goes here.</div>
-  <figure class="plot"><img src="figures/confusion_baseline.png" alt="Confusion matrix for the baseline AlexNet"><figcaption>Rows: true material. Columns: predicted material.</figcaption></figure>
-  <figure class="plot"><img src="figures/example_predictions.png" alt="Example predictions with confidence"><figcaption>Predictions on validation images the model never trained on. Green: correct. Red: wrong.</figcaption></figure>
+  <h2>AlexNet confuses plastic with glass and metal, and gets only 44% of trash right</h2>
+  <p>The baseline's most common mistake was labeling plastic as glass (12 images), since clear plastic and glass both look shiny and see-through. Plastic was also labeled metal 8 times, and glass labeled metal 9 times. The "trash" class was by far the weakest at 12 of 27 correct (44%), because it has the fewest training examples and its items vary the most. ResNet18 fixed most of this: trash rose to 25 of 27 (93%) and plastic-as-glass errors fell from 12 to 3.</p>
+  <table>
+    <thead><tr><th>Class</th><th class="num">AlexNet (baseline)</th><th class="num">ResNet18</th></tr></thead>
+    <tbody>
+      <tr><td>Cardboard</td><td class="num">91%</td><td class="num">95%</td></tr>
+      <tr><td>Glass</td><td class="num">88%</td><td class="num">95%</td></tr>
+      <tr><td>Metal</td><td class="num">96%</td><td class="num">87%</td></tr>
+      <tr><td>Paper</td><td class="num">92%</td><td class="num">93%</td></tr>
+      <tr><td>Plastic</td><td class="num">76%</td><td class="num">88%</td></tr>
+      <tr class="hl"><td>Trash</td><td class="num">44%</td><td class="num">93%</td></tr>
+    </tbody>
+  </table>
+  <div class="grid two">
+    <figure class="plot"><img src="figures/confusion_baseline.png" alt="Confusion matrix for the baseline AlexNet"><figcaption>AlexNet baseline. Rows: true material. Columns: predicted.</figcaption></figure>
+    <figure class="plot"><img src="figures/confusion_resnet18.png" alt="Confusion matrix for ResNet18"><figcaption>ResNet18. Rows: true material. Columns: predicted.</figcaption></figure>
+  </div>
+  <figure class="plot"><img src="figures/example_predictions.png" alt="Example predictions with confidence"><figcaption>AlexNet baseline on 12 validation images: 11 correct, most at 96–100% confidence. Its one miss, a trash item labeled plastic, came with only 45% confidence.</figcaption></figure>
 </section>
 
 <section>
   <h2>Takeaways and future work</h2>
-  <div class="pending">Takeaways go here.</div>
-  <p>Limitations: every TrashNet photo has a clean white background, unlike a real bin, and the "trash" class has far fewer images than the others. Next steps: collect messier real-world photos, add more data for small classes, and test the model on a camera inside an actual bin.</p>
+  <div class="grid two">
+    <div class="card"><h3>What we learned</h3><p>Transfer learning works: a pretrained AlexNet beat the original TrashNet result by about 11 points after 2 minutes of training. The learning rate was the most important setting, and a modern architecture (ResNet18) gave the biggest gain. Low confidence scores flag likely mistakes, so a real bin could ask the user when the model is unsure.</p></div>
+    <div class="card"><h3>Next steps</h3><p>Collect more "trash" photos to fix the class imbalance. Add messy real-world photos (dirty items, cluttered backgrounds, bins) since every TrashNet photo has a clean white background. Repeat each experiment with several random seeds to confirm the small differences. Test the model on a camera inside an actual bin.</p></div>
+  </div>
 </section>
 </main>
 
